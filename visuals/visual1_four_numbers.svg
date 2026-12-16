@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 730" width="390" height="730" role="img" aria-labelledby="t d">
+<title id="t">Four numbers, one checkpoint</title>
+<desc id="d">Four stacked panels: 35B with 3B active, 57B safetensors parameters, 114 GB repository, and VRAM unknown, separated by not-equal signs.</desc>
+<rect width="390" height="730" fill="#FFFFFF"/>
+<text x="24" y="34" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1A1A1F" text-anchor="start">Four numbers, one checkpoint</text>
+<text x="24" y="56" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3F3F4A" text-anchor="start">Qwen4-35B-A3B · revision c93e56b</text>
+<rect x="24" y="72" width="342" height="110" rx="10" fill="#F4F4F6" stroke="#B8B8C4"/>
+<text x="40" y="108" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A1F" text-anchor="start">35B / 3B active</text>
+<text x="40" y="132" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">The name. Main model: 35B total,</text>
+<text x="40" y="150" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">3B active.</text>
+<text x="195" y="210" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#3F3F4A" text-anchor="middle">≠</text>
+<rect x="24" y="222" width="342" height="128" rx="10" fill="#F4F4F6" stroke="#B8B8C4"/>
+<text x="40" y="258" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A1F" text-anchor="start">57B</text>
+<text x="40" y="282" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">Parameters in safetensors on Hugging Face.</text>
+<text x="40" y="300" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">The card also describes a 20B-parameter</text>
+<text x="40" y="318" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">n-gram embedding and a 2B MTP module.</text>
+<text x="195" y="378" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#3F3F4A" text-anchor="middle">≠</text>
+<rect x="24" y="390" width="342" height="110" rx="10" fill="#F4F4F6" stroke="#B8B8C4"/>
+<text x="40" y="426" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A1F" text-anchor="start">114 GB</text>
+<text x="40" y="450" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">Repository size across 33 shards.</text>
+<text x="40" y="468" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">Index total_size: 113,646,523,896 bytes.</text>
+<text x="195" y="528" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#3F3F4A" text-anchor="middle">≠</text>
+<rect x="24" y="540" width="342" height="128" rx="10" fill="#F4F4F6" stroke="#B8B8C4" stroke-dasharray="6 4"/>
+<text x="40" y="576" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1A1A1F" text-anchor="start">VRAM: Unknown</text>
+<text x="40" y="600" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">Depends on runtime, quant, context length</text>
+<text x="40" y="618" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">and hardware. None of the three numbers</text>
+<text x="40" y="636" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#3F3F4A" text-anchor="start">above is it.</text>
+<text x="24" y="696" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3F3F4A" text-anchor="start">Checked Dec 16, 2026 · Not run locally.</text>
+<text x="24" y="714" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3F3F4A" text-anchor="start">Sources: model card, file page, index file.</text>
+</svg>
