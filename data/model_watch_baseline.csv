@@ -1,0 +1,22 @@
+model,watch_item,source,baseline_value,baseline_status,change_trigger
+Qwen4-35B-A3B,HF revision,Qwen repo,c93e56b,human-checked Dec 16,Any new commit
+Qwen4-35B-A3B,index total_size,model.safetensors.index.json,"113,646,523,896 bytes",human-checked Dec 16,Value change
+Qwen4-35B-A3B,shard count,Qwen file page,33,human-checked Dec 16,Count or file names change
+Qwen4-35B-A3B,config transformers_version,config.json,5.26.0.dev0,human-checked Dec 16,Value change
+Qwen4-35B-A3B,tokenizer requirement,Qwen model card,trust_remote_code=True,human-checked Dec 16,Statement change
+Qwen4-35B-A3B,vendor compatibility list,Qwen model card,"Transformers, vLLM, SGLang, TokenSpeed",human-checked Dec 16,List change
+Qwen4-35B-A3B,Dec 7 update statement,Qwen model card,Main weights unchanged,human-checked Dec 16,Wording change
+DeepSeek-V4.1-Flash-1214,HF revision,DeepSeek repo,1589eba (Dec 14),human-checked Dec 16,Any new commit
+DeepSeek-V4.1-Flash-1214,safetensors params,DeepSeek repo page,763B,human-checked Dec 16,Value change
+DeepSeek-V4.1-Flash-1214,repo size and shards,DeepSeek file page,510 GB; 48 shards,human-checked Dec 16,Value change
+DeepSeek-V4.1-Flash-1214,API served-by statement,-1214 page and pricing page,Served by DeepSeek-V4.1-Flash-1214,editor-provided Dec 16,Statement or version name change
+DeepSeek-V4.1-Flash-1214,official 552B vs 763B explanation,Official sources checked,None found,absence within sources checked,Any official note appears
+DeepSeek-V4.1-Flash-1214,config headline fields,config.json,fp8; fp4 experts; 384 experts; 6 per token,human-checked Dec 16,Value change
+DeepSeek-V4.1-Flash-1214,LICENSE file,DeepSeek file page,Present (text not read),human-checked Dec 16,File change or text read
+GLM-5.3-Flash,HF revision,GLM repo,46a050b (Oct 15),human-checked Dec 16,Any new commit
+GLM-5.3-Flash,safetensors params; repo size; shards,GLM Hugging Face pages,321B; 328 GB; 62,human-checked Dec 16,Value change
+GLM-5.3-Flash,config headline fields,config.json,Glm5Next; hidden 4096; fp8 label; MIT label,human-checked Dec 16,Value change
+GLM-5.3-Flash,LICENSE file,GLM file page,Present (text not read),human-checked Dec 16,File change or text read
+GLM-5.4,zai-org/GLM-5.4 on Hugging Face search,Hugging Face model search,0 results on Dec 16,editor-provided Dec 16,Any result appears
+GLM-5.4,Z.ai docs statement,docs.z.ai,Latest flagship; Loop Transformer; 1M context,editor-provided Dec 16,Statement change
+All,API prices,Official pricing pages,Unknown,not re-verified Dec 16,Verify before citing any price

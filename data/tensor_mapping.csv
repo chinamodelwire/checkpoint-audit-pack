@@ -1,0 +1,7 @@
+component,key_pattern_in_index,location,count,evidence,revision,limitation
+MTP,mtp.*,shards 31-33 of 33,31 tensors,index weight_map,c93e56b,Maps key to file only; MTP load behavior in runtimes Unknown
+Main-model tensors co-located with MTP,lm_head and embedding keys,shard 32,Unknown,index weight_map,c93e56b,Exact key names and counts not recorded in this pack
+Main-model tensors co-located with MTP,layer 0 and layer 1 keys (several),shards 31-33,Unknown (several),index weight_map,c93e56b,Exact key names and counts not recorded; skipping shards 31-33 as files would also skip these
+N-gram embedding,ngram_embedding internal shard_0 to shard_127,safetensors files 1-11,128 internal shards,index weight_map,c93e56b,"Per-file distribution not recorded; relation to the card's 20B figure not computed"
+Index metadata,total_size,model.safetensors.index.json,"113,646,523,896 bytes",index metadata,c93e56b,Tensor bytes per index; not a memory requirement
+MTP config,mtp_num_hidden_layers,config.json,1,config.json,c93e56b,Config value only; not matched to tensors

@@ -1,0 +1,34 @@
+claim_id,channel,text_fragment,evidence_ids
+S-01,sample,"has 35B total and 3B active parameters",E-001
+S-02,sample,"lists 57B parameters in safetensors",E-003
+S-03,sample,"describes a 20B-parameter n-gram embedding",E-002
+S-04,sample,"a 2B MTP module",E-002
+S-05,sample,"| Qwen4-35B-A3B | 35B / 3B active | 57B | 114 GB, 33 shards |",E-001;E-003;E-004
+S-06,sample,"552B MoE; 8B input / 16B output active (Sep 10 launch)",E-014
+S-07,sample,"| 763B | 510 GB, 48 shards |",E-016;E-017
+S-08,sample,"| 320B / 18B active | 321B | 328 GB, 62 shards |",E-020;E-021
+S-09,sample,"all 31 mtp.* tensors in shards 31–33",E-009
+S-10,sample,"Qwen says the Dec 7 update left main weights unchanged",E-006
+S-11,sample,"only those shards and the README changed, shard sizes identical",E-007
+S-12,sample,"`trust_remote_code=True`",E-012
+S-13,sample,"fp8 quantization and fp4 expert dtype",E-019
+S-14,sample,"official docs say it's served by -1214",E-015
+S-15,sample,"Glm5Next, hidden size 4096",E-022
+S-16,sample,"call GLM-5.4 the latest flagship",E-023
+S-17,sample,"returned no results on Dec 16",E-024
+R-01,reddit,"has 35B total and 3B active parameters",E-001
+R-02,reddit,"describes a 20B-parameter n-gram embedding",E-002
+R-03,reddit,"a 2B MTP module",E-002
+R-04,reddit,"Hugging Face lists 57B parameters in safetensors",E-003
+R-05,reddit,"114 GB in 33 shards",E-004
+R-06,reddit,"total_size 113,646,523,896 bytes",E-005
+R-07,reddit,"All 31 mtp.* tensors are in shards 31–33",E-009
+R-08,reddit,"128 internal shards (shard_0 to shard_127) spread across safetensors files 1–11",E-009
+R-09,reddit,"the Dec 7 MTP update left main weights unchanged",E-006
+R-10,reddit,"shows only the README and shards 31–33 changed, sizes identical",E-007
+R-11,reddit,"| Qwen4-35B-A3B | 57B | 114 GB, 33 shards |",E-003;E-004
+R-12,reddit,"| DeepSeek-V4.1-Flash-1214 | 763B | 510 GB, 48 shards |",E-016;E-017
+R-13,reddit,"| GLM-5.3-Flash | 321B | 328 GB, 62 shards |",E-020;E-021
+R-14,reddit,"says 552B MoE",E-014
+R-15,reddit,"records transformers 5.26.0.dev0",E-011
+R-16,reddit,"`trust_remote_code=True`",E-012

@@ -1,0 +1,9 @@
+commit,commit_time,file,change_status,size_bytes_before,size_bytes_after,note
+e45bb95,2026-12-07 12:22 GMT,README.md,modified,Unknown,Unknown,Commit message: Update MTP weights 1207
+e45bb95,2026-12-07 12:22 GMT,model-00031-of-00033.safetensors,modified,3990681344,3990681344,Size identical before and after; content hash not evaluated
+e45bb95,2026-12-07 12:22 GMT,model-00032-of-00033.safetensors,modified,3983571640,3983571640,Size identical before and after; content hash not evaluated
+e45bb95,2026-12-07 12:22 GMT,model-00033-of-00033.safetensors,modified,1775812056,1775812056,Size identical before and after; content hash not evaluated
+e45bb95,2026-12-07 12:22 GMT,model.safetensors.index.json,not in diff,n/a,n/a,Not changed in this commit
+e45bb95,2026-12-07 12:22 GMT,config.json,not in diff,n/a,n/a,Not changed in this commit
+c93e56b,2026-12-08 (time Unknown),README.md,modified,Unknown,Unknown,Only file changed in this commit (hand-read); current revision at check
+42b50dc,Unknown,model.safetensors.index.json,last commit touching file,n/a,n/a,Initial commit; shown as the file's last commit on Dec 16

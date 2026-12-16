@@ -1,0 +1,13 @@
+{
+  "revision": "c93e56b",
+  "source": "Editor hand-verification, Dec 16, 2026. Not machine-verified by this pack.",
+  "total_size": 113646523896,
+  "shard_count": 33,
+  "mtp_tensor_count": 31,
+  "mtp_file_numbers": [31, 32, 33],
+  "ngram_internal_shard_count": 128,
+  "ngram_file_numbers_max": 11,
+  "mtp_files_hold_main_tensors": true,
+  "lm_head_and_embed_file_numbers": [32],
+  "layer01_file_numbers_within": [31, 32, 33]
+}
