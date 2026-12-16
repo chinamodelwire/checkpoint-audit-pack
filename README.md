@@ -1,4 +1,4 @@
-# Checkpoint Audit Pack v0.2 (China Model Wire)
+# Checkpoint Audit Pack v0.2.1 (China Model Wire)
 
 Records of public Hugging Face pages, file listings, config and index metadata, commit diffs and official docs for
 three open-weight releases, with scripts that check the pack against itself and, if you run them, against the live repository.
