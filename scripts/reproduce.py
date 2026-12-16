@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""reproduce.py v0.2: recompute Qwen index observations from a raw model.safetensors.index.json.
+"""reproduce.py v0.2.1: recompute Qwen index observations from a raw model.safetensors.index.json.
 Results are not hardcoded: expected values live in data/expected.json and are compared only at the end.
 Key-matching rules are in RULES (override with --rules-json) and are printed with every run.
 total_size in an index is declared metadata. It is recomputed only with --shards-dir, by summing the
@@ -11,7 +11,7 @@ RULES = {
     "ngram_regex": r"ngram_embedding",
     "ngram_shard_regex": r"shard[_.]?(\d+)",
     "lm_head_regex": r"lm_head",
-    "embed_exclude_regex": r"ngram_embedding",
+    "embed_exclude_regex": r"ngram_embedding|ple_embedding|patch_embed",
     "layer01_regex": r"(^|\.)layers\.(0|1)\.",
     "shard_file_regex": r"model-(\d+)-of-(\d+)\.safetensors$",
 }
@@ -39,7 +39,7 @@ def observe(idx, rules, shards_dir=None):
     mtp_files = sorted({fno(k) for k in mtp if fno(k) is not None})
     main_in = [k for k in wm if not rx["mtp_regex"].search(k) and fno(k) in mtp_files]
     head = [k for k in main_in if rx["lm_head_regex"].search(k)]
-    emb = [k for k in main_in if "embed" in k and not rx["embed_exclude_regex"].search(k)]
+    emb = [k for k in main_in if "embed_tokens" in k and not rx["embed_exclude_regex"].search(k)]
     lay = [k for k in main_in if rx["layer01_regex"].search(k)]
     obs = {
         "declared_total_size": (idx.get("metadata") or {}).get("total_size"),
@@ -110,7 +110,7 @@ def main():
     except (OSError, ValueError, KeyError) as e:
         print(f"ERROR: {type(e).__name__}: {e}")
         return 2
-    print(f"reproduce.py v0.2 | index: {a.index}")
+    print(f"reproduce.py v0.2.1 | index: {a.index}")
     print("RULES (assumptions about key naming; adjust with --rules-json if the real index differs):")
     for k, v in rules.items():
         print(f"  {k}: {v}")
