@@ -12,7 +12,7 @@ so nothing here has been exercised yet.
 | 2 | LICENSE file presence | On any revision change | File added, removed or changed | Record it; read the text only if a reader needs a decision from it |
 | 3 | Model card and official doc statements (compatibility list, tokenizer requirement, API served-by, GLM-5.4 docs) | Monthly | Wording or list differs | Update the evidence row; check drafts for affected sentences |
 | 3 | zai-org/GLM-5.4 on Hugging Face search | Monthly | Any result appears | Record revision and date; change the GLM verdict text before the next issue |
-| 3 | Official explanation of DeepSeek 552B vs 763B | Monthly | An official note appears | Update E-018 and the table note; remove "unverified" only for what the note covers |
+| 3 | Official explanation of DeepSeek 552B vs 763B | Monthly | An official note appears | Update E-018; the arithmetic is already settled by E-029, so record only what the note adds |
 | 3 | API prices | Not tracked | n/a | Not verified on Dec 16; verify at the time of any citation |
 
 ## Rules

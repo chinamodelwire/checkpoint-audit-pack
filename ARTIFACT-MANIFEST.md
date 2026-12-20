@@ -1,6 +1,6 @@
 # Artifact manifest
 
-Hashes are in SHA256SUMS and cover only the files saved in this pack. TEST-REPORT.md and SHA256SUMS are written at release time.
+Hashes are in SHA256SUMS and cover tracked files only (never __pycache__ or .pyc; see C-010). TEST-REPORT.md and SHA256SUMS are written at release time, SHA256SUMS last.
 
 | File | Purpose | Checked by |
 |---|---|---|
@@ -18,11 +18,13 @@ Hashes are in SHA256SUMS and cover only the files saved in this pack. TEST-REPOR
 | `data/model_watch_baseline.csv` | Dec 16 baseline for watching | validate.py (revisions agree with registry) |
 | `data/claims_map.csv` | Maps drafted claims to evidence ids | validate.py (ids exist, fragments present, every number covered) |
 | `data/expected.json` | Hand-verified values that reproduce.py compares against | validate.py (cross-file counts); reproduce.py |
+| `data/expected_deepseek.json` | DeepSeek decomposition values (E-029) that reproduce.py compares against | reproduce.py --deepseek-live; tests/run_all.py (R-12, R-13) |
+| `.gitignore` | Excludes __pycache__/ and *.pyc so checksums cover tracked files only | git; SHA256SUMS regeneration |
 | `drafts/sample.md` | The sample issue | validate.py (claims coverage) |
 | `drafts/reddit.md` | The Reddit post | validate.py (claims coverage) |
 | `scripts/preflight.py` | Deployment preflight: checks and unknowns, no verdicts | tests/test_preflight.py |
-| `scripts/reproduce.py` | Recomputes Qwen index observations from a raw index file | tests/run_all.py (R-01 to R-11) |
-| `scripts/validate.py` | Semantic validation of the pack | tests/run_all.py (V-01 to V-19) |
+| `scripts/reproduce.py` | Recomputes Qwen index observations; decomposes DeepSeek parameters from shard headers | tests/run_all.py (R-01 to R-13) |
+| `scripts/validate.py` | Semantic validation of the pack | tests/run_all.py (V-01 to V-20) |
 | `scripts/build_visuals.py` | Builds the SVGs | scripts/check_visuals.py |
 | `scripts/check_visuals.py` | Static mobile checks for the SVGs | tests/run_all.py (VIS-01) |
 | `tests/make_fixtures.py` | Synthetic fixtures with invented key names | tests/run_all.py |
