@@ -88,6 +88,17 @@ with open(bad, "w") as f:
 rc, out = rep(bad)
 check("R-11", "NEGATIVE: index file is not valid JSON", 2, "ERROR", rc, out)
 
+ds_dir = os.path.join(TMP, "dsmini")
+ds_exp = mf.deepseek_like(ds_dir)
+ds_exp_path = wjson("ds_exp.json", ds_exp)
+rc, out = sh(["scripts/reproduce.py", "--deepseek-shards-dir", ds_dir, "--expected", ds_exp_path])
+check("R-12", "DeepSeek header decomposition on tiny synthetic shards (categories, I8 x2, E8M0 separate)",
+      0, "RESULT: all 8 checks passed", rc, out)
+
+ds_bad = dict(ds_exp, core_params=ds_exp["core_params"] + 1)
+rc, out = sh(["scripts/reproduce.py", "--deepseek-shards-dir", ds_dir, "--expected", wjson("ds_bad.json", ds_bad)])
+check("R-13", "NEGATIVE: DeepSeek core_params off by one", 1, "FAIL core_params", rc, out)
+
 # ---- validate.py on the real pack ----
 rc, out = sh(["scripts/validate.py"])
 check("V-01", "validate.py on the pack as shipped", 0, "VALIDATION OK", rc, out)
@@ -137,6 +148,8 @@ MUTATIONS = [
     ("V-16", "NEGATIVE: unknown url_status value", lambda d: edit_line(d, "data/evidence.csv", "E-017,", ",human-checked,", ",looks-fine,"), "bad url_status"),
     ("V-17", "NEGATIVE: watch baseline revision disagrees with registry", lambda d: edit(d, "data/model_watch_baseline.csv", "1589eba (Dec 14)", "1589ebb (Dec 14)"), "revision mismatch: watch baseline"),
     ("V-18", "NEGATIVE: manifest lists a file that does not exist", lambda d: append(d, "ARTIFACT-MANIFEST.md", "\n| `scripts/missing.py` | not real | none |\n"), "manifest lists a file that does not exist"),
+    ("V-20", "NEGATIVE: evidence row cited nowhere (sole E-008 citation removed)",
+     lambda d: edit(d, "REPRODUCE.md", "| E-008 |", "| revision note |"), "not cited by any drafted claim or pack document"),
     ("V-19", "NEGATIVE: evidence row with an L2 level but empty limitation", lambda d: edit_line(d, "data/evidence.csv", "E-004,", ",Repo size is not VRAM", ","), "L2 row without limitation"),
 ]
 for tid, what, fn, needle in MUTATIONS:
@@ -166,10 +179,10 @@ lines = ["# TEST-REPORT", "",
 for tid, what, exp, act, ok in results:
     lines.append(f"| {tid} | {what} | {exp} | {act.replace('|', '/')} | {'PASS' if ok else 'FAIL'} |")
 lines += ["", "## What these tests do not show", "",
-          "- `reproduce.py` has not been run against the live Qwen index. The index fixtures are synthetic, with invented key names, built to match the hand-verified numbers. R-01 shows the logic works; it does not confirm the live repo.",
-          "- The default key-matching rules are assumptions about key naming. If the live index uses other names, run with `--rules-json` (see REPRODUCE.md).",
-          "- Header-sum recompute (R-07 to R-09) was tested on two tiny synthetic files only.",
-          "- Evidence values come from hand verification by the editor on Dec 16, 2026. Nothing here re-fetches Hugging Face or the DeepSeek and Z.ai docs.",
+          "- `reproduce.py` was run against the live Qwen index at revision c93e56b on Dec 17 and again on Dec 19, 2026: all 9 checks passed both times. The index fixtures here are still synthetic, with invented key names; R-01 tests the logic offline.",
+          "- The default key-matching rules matched the live Qwen index at c93e56b. If a later revision renames keys, run with `--rules-json` (see REPRODUCE.md).",
+          "- Header-sum recompute (R-07 to R-09) was tested on two tiny synthetic files only; the Qwen shards were not downloaded. The DeepSeek decomposition (R-12, R-13) is synthetic here, but `--deepseek-live` was run against all 48 live shard headers at revision 1589eba on Dec 19, 2026: all 8 checks passed, header bytes equal to the index total_size.",
+          "- Evidence values come from hand verification by the editor on Dec 16, 2026, plus the Dec 19, 2026 live header run recorded as E-029. Nothing in this test suite re-fetches Hugging Face or the DeepSeek and Z.ai docs.",
           "- No model was downloaded or run. No runtime behavior is tested.",
           "- SVG checks are static estimates; nothing was rendered by this script.", ""]
 with open(os.path.join(ROOT, "TEST-REPORT.md"), "w", encoding="utf-8") as f:
