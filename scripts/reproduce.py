@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""reproduce.py v0.2.1: recompute Qwen index observations from a raw model.safetensors.index.json.
+"""reproduce.py v0.2.2: recompute Qwen index observations from a raw model.safetensors.index.json,
+or decompose DeepSeek-V4.1-Flash-1214 parameters from its 48 safetensors shard headers.
 Results are not hardcoded: expected values live in data/expected.json and are compared only at the end.
 Key-matching rules are in RULES (override with --rules-json) and are printed with every run.
 total_size in an index is declared metadata. It is recomputed only with --shards-dir, by summing the
 tensor byte ranges in each .safetensors header."""
-import argparse, json, os, re, struct, sys
+import argparse, json, math, os, re, struct, sys, urllib.request
 
 RULES = {
     "mtp_regex": r"^mtp\.",
@@ -88,15 +89,142 @@ def compare(obs, exp):
     return rows
 
 
+
+# ---- DeepSeek-V4.1-Flash-1214 header decomposition ----
+# Categories by key prefix. Logical parameters: I8 expert tensors hold fp4 weights packed
+# two per byte (config: expert dtype fp4), so they count x2; F8_E8M0 tensors are quantization
+# scales, counted separately and excluded from the parameter total. Everything else counts
+# one parameter per element. Only headers are read: locally, or live via HTTP Range requests
+# (8-byte length, then the JSON header; tensor data is never downloaded).
+DEEPSEEK_REPO = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+
+
+def ds_category(key):
+    if key.startswith("mtp."):
+        return "mtp"
+    if key.startswith(("vision.", "aligner.", "image_")):
+        return "vision"
+    if ".engram." in key:
+        return "engram"
+    return "core"
+
+
+def ds_observe(headers):
+    obs = {"shard_count": len(headers), "header_total_size": 0, "core_params": 0,
+           "engram_params": 0, "mtp_params": 0, "vision_params": 0, "e8m0_scale_elements": 0}
+    for hdr in headers.values():
+        for k, v in hdr.items():
+            if k == "__metadata__":
+                continue
+            elems = math.prod(v["shape"]) if v["shape"] else 1
+            obs["header_total_size"] += v["data_offsets"][1] - v["data_offsets"][0]
+            if v["dtype"] == "F8_E8M0":
+                obs["e8m0_scale_elements"] += elems
+            else:
+                obs[ds_category(k) + "_params"] += 2 * elems if v["dtype"] == "I8" else elems
+    obs["total_params"] = sum(obs[c + "_params"] for c in ("core", "engram", "mtp", "vision"))
+    return obs
+
+
+def ds_compare(obs, exp):
+    rows = []
+    for key in ("shard_count", "core_params", "engram_params", "mtp_params", "vision_params",
+                "total_params", "e8m0_scale_elements"):
+        if key in exp:
+            rows.append((key, exp[key], obs[key], exp[key] == obs[key]))
+    if "declared_total_size" in exp:
+        rows.append(("declared_vs_header", exp["declared_total_size"], obs["header_total_size"],
+                     exp["declared_total_size"] == obs["header_total_size"]))
+    return rows
+
+
+def _fetch_range(url, start, length):
+    req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + length - 1}",
+                                               "User-Agent": "checkpoint-audit-pack reproduce.py"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = r.read(length)  # never read past the header, even if Range is ignored
+    if len(data) != length:
+        raise OSError(f"short read from {url}: {len(data)} of {length} bytes")
+    return data
+
+
+def ds_live_headers(revision):
+    base = f"https://huggingface.co/{DEEPSEEK_REPO}/resolve/{revision}/"
+    req = urllib.request.Request(base + "model.safetensors.index.json",
+                                 headers={"User-Agent": "checkpoint-audit-pack reproduce.py"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        idx = json.loads(r.read())
+    headers = {}
+    for fn in sorted(set(idx["weight_map"].values())):
+        n = struct.unpack("<Q", _fetch_range(base + fn, 0, 8))[0]
+        headers[fn] = json.loads(_fetch_range(base + fn, 8, n))
+    return headers, (idx.get("metadata") or {}).get("total_size")
+
+
+def ds_local_headers(dirpath):
+    headers = {}
+    for fn in sorted(os.listdir(dirpath)):
+        if fn.endswith(".safetensors"):
+            with open(os.path.join(dirpath, fn), "rb") as f:
+                n = struct.unpack("<Q", f.read(8))[0]
+                headers[fn] = json.loads(f.read(n))
+    if not headers:
+        raise OSError(f"no .safetensors files in {dirpath}")
+    return headers
+
+
+def run_deepseek(a):
+    here = os.path.dirname(os.path.abspath(__file__))
+    exp_path = a.expected or os.path.join(here, "..", "data", "expected_deepseek.json")
+    try:
+        with open(exp_path, encoding="utf-8") as f:
+            exp = json.load(f)
+        if a.deepseek_live:
+            headers, declared = ds_live_headers(a.revision)
+            if declared is not None:
+                exp = dict(exp, declared_total_size=int(declared))
+        else:
+            headers = ds_local_headers(a.deepseek_shards_dir)
+        obs = ds_observe(headers)
+    except (OSError, ValueError, KeyError) as e:
+        print(f"ERROR: {type(e).__name__}: {e}")
+        return 2
+    print(f"reproduce.py v0.2.2 | DeepSeek-V4.1-Flash-1214 headers: {obs['shard_count']} shard(s)")
+    print("RULES: mtp.* = MTP; vision./aligner./image_* = vision; *.engram.* = engram; rest = core.")
+    print("I8 expert tensors count x2 (fp4 packed); F8_E8M0 scales counted separately, not parameters.")
+    print("OBSERVED:")
+    print(json.dumps(obs, indent=2))
+    rows = ds_compare(obs, exp)
+    print("CHECKS (expected values come from the expected file):")
+    for n, e, o, ok in rows:
+        print(f"  {'PASS' if ok else 'FAIL'} {n}: expected={e} observed={o}")
+    bad = [r for r in rows if not r[3]]
+    print(f"RESULT: all {len(rows)} checks passed" if not bad else f"RESULT: {len(bad)} of {len(rows)} checks failed")
+    if a.json_out:
+        with open(a.json_out, "w", encoding="utf-8") as f:
+            json.dump(obs, f, indent=2)
+    return 1 if bad else 0
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Recompute Qwen index observations from a raw index file")
-    ap.add_argument("--index", required=True)
-    ap.add_argument("--expected", default=os.path.join(here, "..", "data", "expected.json"))
+    ap.add_argument("--index", help="Qwen model.safetensors.index.json to recompute from")
+    ap.add_argument("--deepseek-live", action="store_true",
+                    help="decompose DeepSeek parameters from live shard headers (Range requests, headers only)")
+    ap.add_argument("--deepseek-shards-dir", help="decompose DeepSeek parameters from local .safetensors headers")
+    ap.add_argument("--revision", default="1589eba", help="DeepSeek revision for --deepseek-live")
+    ap.add_argument("--expected", help="expected-values JSON (default: data/expected.json, or data/expected_deepseek.json in DeepSeek mode)")
     ap.add_argument("--shards-dir")
     ap.add_argument("--rules-json")
     ap.add_argument("--json-out")
     a = ap.parse_args()
+    if a.deepseek_live or a.deepseek_shards_dir:
+        return run_deepseek(a)
+    if not a.index:
+        ap.error("--index is required unless --deepseek-live or --deepseek-shards-dir is given")
+    if not a.expected:
+        a.expected = os.path.join(here, "..", "data", "expected.json")
     rules = dict(RULES)
     try:
         if a.rules_json:
@@ -110,7 +238,7 @@ def main():
     except (OSError, ValueError, KeyError) as e:
         print(f"ERROR: {type(e).__name__}: {e}")
         return 2
-    print(f"reproduce.py v0.2.1 | index: {a.index}")
+    print(f"reproduce.py v0.2.2 | index: {a.index}")
     print("RULES (assumptions about key naming; adjust with --rules-json if the real index differs):")
     for k, v in rules.items():
         print(f"  {k}: {v}")

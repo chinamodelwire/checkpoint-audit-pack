@@ -162,10 +162,17 @@ for ch, text in drafts.items():
     frags = [r["text_fragment"] for r in cm if r["channel"] == ch]
     for tok in sorted(set(TOK.findall(body))):
         chk(any(tok in f for f in frags), f"number not covered by claims_map [{ch}]: {tok}")
+# An evidence row counts as used when a drafted claim cites it (claims_map.csv) or a pack
+# document cites it by id (hand-check table, watch rules, scope notes; corrections.md does
+# not count, it mentions ids historically). Rows cited nowhere
+# are dead weight in the ledger, so they are an error, not a warning.
 used = {i for r in cm for i in r["evidence_ids"].split(";")}
+for rel in ("README.md", "REPRODUCE.md", "WATCH-RULES.md", "visuals/README.md"):
+    if os.path.exists(P(rel)):
+        with open(P(rel), encoding="utf-8") as f:
+            used |= set(re.findall(r"\bE-\d{3}\b", f.read()))
 unused = [i for i in ids if i not in used]
-if unused:
-    warns.append("evidence rows not cited by any drafted claim: " + ", ".join(unused))
+chk(not unused, "evidence rows not cited by any drafted claim or pack document: " + ", ".join(unused))
 
 # manifest
 if os.path.exists(P("ARTIFACT-MANIFEST.md")):
