@@ -10,7 +10,7 @@ DeepSeek-V4.1-Flash-1214,HF revision,DeepSeek repo,1589eba (Dec 14),human-checke
 DeepSeek-V4.1-Flash-1214,safetensors params,DeepSeek repo page,763B,human-checked Dec 16,Value change
 DeepSeek-V4.1-Flash-1214,repo size and shards,DeepSeek file page,510 GB; 48 shards,human-checked Dec 16,Value change
 DeepSeek-V4.1-Flash-1214,API served-by statement,-1214 page and pricing page,Served by DeepSeek-V4.1-Flash-1214,editor-provided Dec 16,Statement or version name change
-DeepSeek-V4.1-Flash-1214,official 552B vs 763B explanation,Official sources checked,None found,absence within sources checked,Any official note appears
+DeepSeek-V4.1-Flash-1214,official 552B vs 763B explanation,Official sources checked,None found; header decomposition in E-029,absence within sources checked Dec 19,Any official note appears
 DeepSeek-V4.1-Flash-1214,config headline fields,config.json,fp8; fp4 experts; 384 experts; 6 per token,human-checked Dec 16,Value change
 DeepSeek-V4.1-Flash-1214,LICENSE file,DeepSeek file page,Present (text not read),human-checked Dec 16,File change or text read
 GLM-5.3-Flash,HF revision,GLM repo,46a050b (Oct 15),human-checked Dec 16,Any new commit

@@ -1,0 +1,12 @@
+{
+  "revision": "1589eba",
+  "source": "Tensor-manifest decomposition supplied by Bluesky user kira on 2026-12-19 and independently reproduced the same day from the 48 live shard headers at revision 1589eba (scripts/reproduce.py --deepseek-live). Logical parameters: I8 expert tensors count x2 (fp4 packed two per byte, per config expert dtype fp4); F8_E8M0 scale elements are counted separately and are not in the parameter total.",
+  "shard_count": 48,
+  "declared_total_size": 510286023000,
+  "core_params": 551566180464,
+  "engram_params": 196928504320,
+  "mtp_params": 14225362530,
+  "vision_params": 485268480,
+  "total_params": 763205315794,
+  "e8m0_scale_elements": 23563015184
+}
