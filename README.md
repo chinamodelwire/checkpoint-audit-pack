@@ -8,7 +8,7 @@ Hand-checked by the editor on Dec 16, 2026; DeepSeek header decomposition added 
 
 ## What this is not
 Not a download or reproduction of any model run. No local inference was performed. Not a ranking. Not deployment advice.
-No license has been chosen for this pack; do not assume one.
+Licensed under MIT. See LICENSE.
 
 ## Start here
 1. `sha256sum -c SHA256SUMS` (macOS: `shasum -a 256 -c SHA256SUMS`)
